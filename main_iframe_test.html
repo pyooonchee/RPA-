@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>RPA練習用 iframeテストサイト</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #333; text-align: center; }
+        .instructions {
+            margin-top: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            max-width: 90%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .instructions ul { padding-left: 20px; }
+        .iframe-section {
+            display: flex;
+            flex-wrap: wrap; /* 画面幅に応じて折り返す */
+            justify-content: space-around;
+            width: 100%;
+            max-width: 1300px; /* iframeコンテナの最大幅 */
+            margin-bottom: 20px;
+        }
+        .iframe-wrapper {
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            margin: 10px;
+            padding: 5px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex; /* タイトルとiframeを縦に並べる */
+            flex-direction: column;
+            align-items: center; /* 中央揃え */
+        }
+        .iframe-wrapper h3 {
+            margin: 5px 0 10px 0;
+            color: #0056b3;
+            font-size: 1.1em;
+        }
+        iframe {
+            width: 600px; /* iframeの幅 */
+            height: 350px; /* iframeの高さ */
+            border: 1px dashed #ccc;
+        }
+        /* 小さい画面用の調整 */
+        @media (max-width: 1300px) {
+            .iframe-wrapper {
+                width: calc(100% - 40px); /* 左右のマージンを考慮 */
+            }
+            iframe {
+                 width: 100%;
+            }
+        }
+        @media (max-width: 680px) {
+             .iframe-wrapper {
+                width: calc(100% - 30px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>RPA練習用 サイト (iframe使用)</h1>
+
+    <div class="instructions">
+        <h2>練習のポイント:</h2>
+        <ul>
+            <li>各`iframe`をRPAツールで正しく識別し、フォーカスを切り替える。</li>
+            <li>「ログインフォーム iframe」内の項目に入力し、ボタンをクリックする。</li>
+            <li>「情報表示 iframe」から指定されたテキスト（例: "秘密のコード"）やテーブルデータを抽出する。</li>
+            <li>「データ入力 iframe」のフォームに値を設定し、ボタン操作を行う。</li>
+            <li>`iframe`の`id`属性や`name`属性、または`iframe`のインデックスを使用してRPAから操作対象を特定する練習をしましょう。</li>
+        </ul>
+    </div>
+
+    <div class="iframe-section">
+        <div class="iframe-wrapper">
+            <h3>ログインフォーム iframe (ID: loginFrame)</h3>
+            <iframe id="loginFrame" name="loginFrameName" src="iframe_login.html">
+                お使いのブラウザはiframeをサポートしていません。
+            </iframe>
+        </div>
+        <div class="iframe-wrapper">
+            <h3>情報表示 iframe (ID: infoFrame)</h3>
+            <iframe id="infoFrame" name="infoFrameName" src="iframe_info.html">
+                お使いのブラウザはiframeをサポートしていません。
+            </iframe>
+        </div>
+    </div>
+    <div class="iframe-section">
+        <div class="iframe-wrapper" style="width: calc(100% - 40px); max-width: 1240px;">
+            <h3>データ入力 iframe (ID: dataEntryFrame)</h3>
+            <iframe id="dataEntryFrame" name="dataEntryFrameName" src="iframe_data_entry.html" style="width: 100%;">
+                お使いのブラウザはiframeをサポートしていません。
+            </iframe>
+        </div>
+    </div>
+
+</body>
+</html>
